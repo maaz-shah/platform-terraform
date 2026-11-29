@@ -33,7 +33,7 @@ jobs:
           TF_VAR_github_owner_id: ${{ vars.GITHUB_OWNER_ID }}
           TF_VAR_github_token: ${{ secrets.BOOTSTRAP_GITHUB_TOKEN }}
           TF_VAR_team_s3_module_source: ${{ vars.TEAM_S3_MODULE_SOURCE }}
-        run: terraform init -backend-config=backend.hcl -input=false
+        run: terraform init -input=false
 
       - name: Terraform validate
         working-directory: bootstrap
@@ -48,7 +48,6 @@ jobs:
           TF_VAR_team_s3_module_source: ${{ vars.TEAM_S3_MODULE_SOURCE }}
         run: |
           terraform plan \
-            -backend-config=backend.hcl \
             -input=false \
             -no-color \
             -out=tfplan \
@@ -96,7 +95,7 @@ jobs:
           TF_VAR_github_owner_id: ${{ vars.TF_GITHUB_OWNER_ID }}
           TF_VAR_github_token: ${{ secrets.BOOTSTRAP_GITHUB_TOKEN }}
           TF_VAR_team_s3_module_source: ${{ vars.TEAM_S3_MODULE_SOURCE }}
-        run: terraform init -backend-config=backend.hcl -input=false
+        run: terraform init -input=false
 
       - name: Terraform apply
         working-directory: bootstrap
