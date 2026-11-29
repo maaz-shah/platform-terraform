@@ -61,7 +61,7 @@ variable "repo_name_prefix" {
 variable "team_s3_module_source" {
   description = "Terraform module source string injected into each team repository's main.tf for terraform-aws-team-s3. Use a local relative path for development; switch to a git URL when the module is published."
   type        = string
-  default     = "../../terraform-aws-team-s3"
+  default     = "git::https://github.com/maaz-shah/terraform-aws-team-s3.git?ref=v1.0.0"
 }
 
 variable "create_github_oidc_provider" {
