@@ -25,7 +25,7 @@ resource "aws_iam_role" "team_ci" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:${var.github_owner}/${local.repo_name}:*"
+            "token.actions.githubusercontent.com:sub" = "repo:${var.github_owner}@${var.github_owner_id}/${local.repo_name}@${module.git_repo.repo_id}:*"
           }
         }
       }

@@ -20,6 +20,7 @@ module "team_workspaces" {
   repo_name_prefix         = var.repo_name_prefix
   aws_region               = var.aws_region
   github_owner             = var.github_owner
+  github_owner_id          = var.github_owner_id
   github_oidc_provider_arn = local.github_oidc_provider_arn
 
   teams_state_bucket     = aws_s3_bucket.terraform_state["teams"].bucket

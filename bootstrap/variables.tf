@@ -30,6 +30,10 @@ variable "github_owner" {
   type        = string
 }
 
+variable "github_owner_id" {
+  description = "GitHub organization or user ID owning the created repository."
+  type        = string
+}
 variable "github_token" {
   description = "GitHub personal access token or GitHub App token with repo administration permissions. Leave null to use GITHUB_TOKEN."
   type        = string

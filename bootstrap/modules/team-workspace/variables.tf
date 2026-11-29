@@ -50,6 +50,10 @@ variable "github_owner" {
   description = "GitHub organization or user owning the created repository."
   type        = string
 }
+variable "github_owner_id" {
+  description = "GitHub organization or user ID owning the created repository."
+  type        = string
+}
 
 variable "github_oidc_provider_arn" {
   description = "ARN of the AWS IAM OIDC provider for GitHub Actions."

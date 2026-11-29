@@ -17,3 +17,8 @@ output "http_clone_url" {
   description = "HTTPS clone URL of the GitHub repository."
   value       = github_repository.this.http_clone_url
 }
+
+output "repo_id" {
+  description = "Numeric GitHub repository ID"
+  value       = github_repository.this.repo_id
+}
