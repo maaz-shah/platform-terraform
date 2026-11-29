@@ -1,0 +1,19 @@
+output "team_role_arn" {
+  description = "ARN of the IAM role scoped to this team's S3 buckets."
+  value       = module.team_s3.team_role_arn
+}
+
+output "bucket_names" {
+  description = "Full S3 bucket names created for this team."
+  value       = module.team_s3.bucket_names
+}
+
+output "bucket_arns" {
+  description = "S3 bucket ARNs created for this team."
+  value       = module.team_s3.bucket_arns
+}
+
+output "bucket_visibility" {
+  description = "Declared visibility per bucket."
+  value       = module.team_s3.bucket_visibility
+}

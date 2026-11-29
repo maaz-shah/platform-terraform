@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+.terraform.lock.hcl
+terraform.tfvars
+*credentials*.tfvars
+*secret*.tfvars
+backend.hcl

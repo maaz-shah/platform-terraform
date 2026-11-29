@@ -1,0 +1,12 @@
+team_name   = "${team_name}"
+owner       = "${owner}"
+cost_center = "${cost_center}"
+environment = "${environment}"
+
+# Every bucket must explicitly declare visibility as "public" or "private".
+buckets = [
+  {
+    name       = "app-data"
+    visibility = "private"
+  }
+]

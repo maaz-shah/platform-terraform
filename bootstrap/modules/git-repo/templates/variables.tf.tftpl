@@ -1,0 +1,39 @@
+variable "team_name" {
+  description = "Unique team identifier."
+  type        = string
+}
+
+variable "environment" {
+  description = "Deployment environment (dev, staging, prod)."
+  type        = string
+}
+
+variable "owner" {
+  description = "Team owner email or handle."
+  type        = string
+}
+
+variable "cost_center" {
+  description = "Cost center code for billing allocation."
+  type        = string
+}
+
+variable "aws_region" {
+  description = "AWS region for team resources."
+  type        = string
+  default     = "${aws_region}"
+}
+
+variable "trusted_principal_arn" {
+  description = "Optional IAM principal ARN trusted to assume the team S3 role."
+  type        = string
+  default     = null
+}
+
+variable "buckets" {
+  description = "List of S3 buckets owned by the team. Each bucket must explicitly declare visibility ('public' or 'private')."
+  type = list(object({
+    name       = string
+    visibility = string
+  }))
+}

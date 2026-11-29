@@ -1,0 +1,66 @@
+name: Team Terraform
+
+on:
+  pull_request:
+    paths:
+      - "team.auto.tfvars"
+      - "*.tf"
+      - ".github/workflows/terraform.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "team.auto.tfvars"
+      - "*.tf"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: $${{ vars.AWS_ROLE_ARN }}
+          aws-region: $${{ vars.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Terraform format check
+        run: terraform fmt -check
+
+      - name: Terraform init & validate
+        run: |
+          terraform init -input=false
+          terraform validate
+
+      - name: Terraform plan
+        run: terraform plan -input=false -no-color
+
+  apply:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: $${{ vars.AWS_ROLE_ARN }}
+          aws-region: $${{ vars.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Terraform init & apply
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -input=false

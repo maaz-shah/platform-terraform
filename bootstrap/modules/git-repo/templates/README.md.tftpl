@@ -1,0 +1,28 @@
+# ${repo_name}
+
+Self-service Terraform workspace for the **${team_name}** team.
+
+## Managing your S3 buckets
+
+Edit `team.auto.tfvars` and open a pull request. Every bucket must explicitly declare `visibility` as `"private"` or `"public"`.
+
+```hcl
+buckets = [
+  {
+    name       = "app-data"
+    visibility = "private"
+  },
+  {
+    name       = "public-assets"
+    visibility = "public"
+  }
+]
+```
+
+## Remote state
+
+This workspace stores its Terraform state in:
+
+- **S3 Bucket**: `${teams_state_bucket}`
+- **State Key**: `${state_key}`
+- **State Locking**: native S3 lock file (`use_lockfile = true`)

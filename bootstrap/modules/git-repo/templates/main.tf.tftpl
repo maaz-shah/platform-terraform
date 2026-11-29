@@ -1,0 +1,17 @@
+module "team_s3" {
+  source = "${team_s3_module_source}"
+
+  org_prefix            = "${org_prefix}"
+  team_name             = var.team_name
+  environment           = var.environment
+  buckets               = var.buckets
+  trusted_principal_arn = var.trusted_principal_arn
+
+  common_tags = {
+    Owner       = var.owner
+    CostCenter  = var.cost_center
+    Environment = var.environment
+    ManagedBy   = "terraform"
+    Repository  = "${repo_name}"
+  }
+}
