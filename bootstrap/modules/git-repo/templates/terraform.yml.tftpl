@@ -6,6 +6,7 @@ on:
       - "team.auto.tfvars"
       - "*.tf"
       - ".github/workflows/terraform.yml"
+
   push:
     branches:
       - main
@@ -19,7 +20,7 @@ permissions:
 
 jobs:
   plan:
-    if: github.event_name == 'pull_request'
+    if: $${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,21 +32,40 @@ jobs:
 
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: 1.10.5
 
       - name: Terraform format check
-        run: terraform fmt -check
+        run: terraform fmt -check -recursive
 
-      - name: Terraform init & validate
-        run: |
-          terraform init -input=false
-          terraform validate
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Terraform validate
+        run: terraform validate
 
       - name: Terraform plan
-        run: terraform plan -input=false -no-color
+        run: |
+          terraform plan \
+            -input=false \
+            -no-color \
+            -out=tfplan \
+            | tee terraform_plan.txt
+
+      - name: Show plan summary
+        run: terraform show -no-color tfplan
+
+      - name: Upload Terraform plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: |
+            tfplan
+            terraform_plan.txt
+          retention-days: 7
 
   apply:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: $${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: plan
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -58,9 +78,15 @@ jobs:
 
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: 1.10.5
 
-      - name: Terraform init & apply
-        run: |
-          terraform init -input=false
-          terraform apply -auto-approve -input=false
+      - name: Download Terraform plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Terraform apply
+        run: terraform apply -input=false -auto-approve tfplan

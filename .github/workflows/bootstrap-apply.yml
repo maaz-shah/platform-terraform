@@ -92,8 +92,8 @@ jobs:
       - name: Terraform init
         working-directory: bootstrap
         env:
-          TF_VAR_github_owner: ${{ vars.GITHUB_OWNER }}
-          TF_VAR_github_owner_id: ${{ vars.GITHUB_OWNER_ID }}
+          TF_VAR_github_owner: ${{ vars.TF_GITHUB_OWNER }}
+          TF_VAR_github_owner_id: ${{ vars.TF_GITHUB_OWNER_ID }}
           TF_VAR_github_token: ${{ secrets.BOOTSTRAP_GITHUB_TOKEN }}
           TF_VAR_team_s3_module_source: ${{ vars.TEAM_S3_MODULE_SOURCE }}
         run: terraform init -backend-config=backend.hcl -input=false
