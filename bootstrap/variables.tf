@@ -44,7 +44,7 @@ variable "github_token" {
 variable "org_prefix" {
   description = "Organization prefix used for naming team resources and state bucket suffixes."
   type        = string
-  default     = "acme"
+  default     = "sup"
 
   validation {
     condition     = can(regex("^[a-z0-9][a-z0-9-]{0,10}[a-z0-9]$", var.org_prefix))
