@@ -24,6 +24,12 @@ Self-service multi-repo Terraform platform that provisions isolated Git reposito
 
 ## Quick Start
 
-See [bootstrap/README.md](bootstrap/README.md) for initial setup and state migration, and [docs/ONBOARDING.md](docs/ONBOARDING.md) for adding, updating, and offboarding teams.
+Before the first apply, set up the bootstrap AWS and GitHub credentials described in [bootstrap/README.md](bootstrap/README.md). At minimum, local bootstrap needs:
+
+- AWS credentials or a profile permitted to create S3 state buckets and IAM OIDC/role resources.
+- `github_owner`, the numeric `github_owner_id`, and a PAT stored only in gitignored `bootstrap/terraform.tfvars` or `TF_VAR_*` variables.
+- An approved GitHub Actions bootstrap role and the workflow variables listed in the bootstrap guide before using `.github/workflows/bootstrap-apply.yml`.
+
+See [docs/ONBOARDING.md](docs/ONBOARDING.md) for adding, updating, and offboarding teams.
 
 ![image](platform-terraform.jpg)
