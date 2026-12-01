@@ -25,3 +25,5 @@ Self-service multi-repo Terraform platform that provisions isolated Git reposito
 ## Quick Start
 
 See [bootstrap/README.md](bootstrap/README.md) for initial setup and state migration, and [docs/ONBOARDING.md](docs/ONBOARDING.md) for adding, updating, and offboarding teams.
+
+![image] (platform-terraform.jpg)

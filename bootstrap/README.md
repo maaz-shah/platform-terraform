@@ -18,7 +18,7 @@ terraform apply
 terraform init -migrate-state -backend-config=backend.hcl
 ```
 
-From this point forward, bootstrap's state is stored in `state-<org_prefix>-primary-<account_id>` with locking in `state-<org_prefix>-primary-locks`, while every generated team repository stores its own state in `state-<org_prefix>-teams-<account_id>` under `teams/<team_name>/terraform.tfstate`.
+From this point forward, bootstrap's state is stored in `state-<org_prefix>-primary-<account_id>` , while every generated team repository stores its own state in `state-<org_prefix>-teams-<account_id>` under `teams/<team_name>/terraform.tfstate`.
 
 ## Testing Offline
 
